@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17182b">
+<title>The Library of Secrets — Valenda</title>
+<style>
+:root{--paper:#fff;--ink:#55565a;--soft:#8b8d91;--line:#b8babd;--red:#d94b4b;--blue:#477eb9;--yellow:#e4bd43;--shadow:rgba(50,52,56,.12)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#fff;color:var(--ink);font-family:'Alga','Iowan Old Style','Palatino Linotype',Georgia,serif}body{overflow:hidden}button{font:inherit;color:inherit}button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}#game{position:fixed;inset:0;background:#fff}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}.hud{position:fixed;z-index:3;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(12px,2.2vw,25px);pointer-events:none}.hud>*{pointer-events:auto}.wordmark{font:italic 17px 'Alga','Iowan Old Style',Georgia,serif;letter-spacing:.04em;color:#555;background:#ffffffed;padding:8px 12px;border:1px solid #c8c9cb;box-shadow:inset 3px 0 0 var(--red),inset 6px 0 0 #fff,inset 9px 0 0 var(--blue)}.chapter-tag{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#777;background:#fff;padding:10px 12px;border:1px solid #c8c9cb;box-shadow:inset 0 -3px 0 var(--yellow)}.status{position:fixed;z-index:3;left:50%;top:16px;transform:translateX(-50%);font-size:9px;letter-spacing:.18em;text-transform:uppercase;background:#ffffffed;border:1px solid #d2d3d5;padding:9px 13px;white-space:nowrap}.bottom-hud{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:16px 20px;gap:12px;pointer-events:none}.bottom-hud>*{pointer-events:auto}.instructions{max-width:340px;background:#ffffffed;border:1px solid #c8c9cb;padding:12px 14px;font-size:11px;line-height:1.6;color:#686a6e}.instructions b{color:#444}.hint{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#777}.back{border:1px solid #bfc1c4;background:#fff;padding:10px 13px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.back:hover{border-color:var(--blue);color:var(--blue)}.prompt{position:fixed;z-index:4;left:50%;bottom:110px;transform:translateX(-50%);background:#fff;border:1px solid #777;padding:13px 18px;text-align:center;font-size:11px;letter-spacing:.06em;box-shadow:0 4px 18px var(--shadow);display:none;max-width:min(90vw,420px)}.prompt.show{display:block}.prompt strong{color:var(--blue)}
+/* Large, tablet-friendly controls. They appear on touch devices at every screen width. */
+.touch-ui{display:none}.touchpad{position:fixed;z-index:6;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,clamp(58px,8vw,76px));grid-template-rows:repeat(3,clamp(58px,8vw,76px));gap:5px;padding:9px;border:1px solid #c5c7ca;background:#ffffffdf;box-shadow:0 5px 24px #3332;border-radius:18px;touch-action:none;user-select:none}.touchpad button{border:1px solid #aeb2b7;border-radius:13px;background:#fff;font-size:clamp(23px,3vw,30px);font-weight:400;touch-action:none;user-select:none;box-shadow:0 2px 0 #d5d7da}.touchpad button:active,.touchpad button.pressed{background:#eef5fc;border-color:var(--blue);color:var(--blue);transform:translateY(1px);box-shadow:none}.touchpad .up{grid-column:2;grid-row:1}.touchpad .left{grid-column:1;grid-row:2}.touchpad .centre{grid-column:2;grid-row:2;font-size:12px;color:#9a9ca0;background:#f8f8f8;box-shadow:none}.touchpad .right{grid-column:3;grid-row:2}.touchpad .down{grid-column:2;grid-row:3}.touch-actions{position:fixed;z-index:6;right:max(28px,env(safe-area-inset-right));bottom:calc(max(22px,env(safe-area-inset-bottom)) + clamp(58px,8vw,76px)*3 + 32px);display:flex;justify-content:flex-end}.touch-enter{border:1.5px solid var(--blue);border-radius:12px;background:#fff;color:#315f91;padding:17px 24px;min-width:clamp(190px,24vw,230px);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 4px 18px #3332;touch-action:manipulation}.touch-enter:active{background:#edf5fc}.touch-note{font-size:9px;color:#777;letter-spacing:.08em;text-align:center;margin-top:5px}
+.overlay{position:fixed;z-index:10;inset:0;background:#ffffffef;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto}.overlay.show{display:flex}.panel{width:min(720px,100%);max-height:94vh;overflow:auto;border:1px solid #aeb0b3;background:#fff;padding:clamp(22px,4vw,42px);box-shadow:0 16px 60px var(--shadow);border-top:4px solid var(--blue)}.eyebrow{font-size:9px;letter-spacing:.23em;text-transform:uppercase;color:#777}.panel h1,.panel h2{font:400 clamp(34px,6vw,54px)/1 'Alga','Iowan Old Style',Georgia,serif;color:#484a4e;margin:12px 0}.panel .lead{font:italic 17px/1.55 'Alga','Iowan Old Style',Georgia,serif;color:#777;margin:12px 0 24px}.rule{height:1px;background:#d4d5d7;margin:20px 0}.clue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.clue{border:1px solid #c4c6c9;padding:14px;min-height:142px;background:#fff}.clue:nth-child(1){border-top:3px solid var(--red)}.clue:nth-child(2){border-top:3px solid var(--blue)}.clue:nth-child(3){border-top:3px solid var(--yellow)}.clue h3{font:20px 'Alga','Iowan Old Style',Georgia,serif;margin:4px 0 9px}.clue p{font-size:12px;line-height:1.6;color:#696b6f;margin:0}.choice-list{display:grid;gap:8px;margin:18px 0}.choice{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid #c5c7ca;background:#fff;cursor:pointer;font-size:13px}.choice:hover,.choice.selected{border-color:var(--blue);background:#f7faff}.choice .dot{width:13px;height:13px;border:1px solid #8c8e92;border-radius:50%;flex:none}.choice.selected .dot{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px #fff}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.action{border:1px solid #777;background:#fff;padding:12px 16px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}.action.primary{background:#55565a;color:#fff;border-color:#55565a}.action:hover{border-color:var(--blue);color:var(--blue)}.action.primary:hover{background:#477eb9;color:#fff;border-color:#477eb9}.feedback{min-height:30px;font-size:12px;line-height:1.6;color:#666;margin-top:12px}.ending-mark{font:70px 'Alga','Iowan Old Style',Georgia,serif;color:var(--yellow);text-align:center;margin:4px}.ending-text{font:italic 18px/1.7 'Alga','Iowan Old Style',Georgia,serif;text-align:center;color:#666;max-width:560px;margin:14px auto}.mobile-note{font-size:10px;color:#777;margin-top:8px}
+@media (pointer:coarse),(max-width:760px){.touch-ui{display:block}.status{top:62px}.bottom-hud{padding:10px}.instructions{max-width:min(44vw,260px);font-size:10px}.prompt{bottom:calc(clamp(58px,8vw,76px)*3 + 160px)}.clue-grid{grid-template-columns:1fr}.clue{min-height:0}.clue p{font-size:11px}.panel{padding:22px}.back{font-size:8px;padding:9px}.touchpad{right:12px;bottom:12px}.touch-actions{right:18px;bottom:calc(clamp(58px,8vw,76px)*3 + 43px)}.touch-enter{min-width:185px;padding:15px 18px}}
+@media(max-width:520px){.wordmark{font-size:13px}.chapter-tag{font-size:8px;padding:9px 8px}.instructions{max-width:43vw;padding:8px;font-size:9px}.bottom-hud{align-items:flex-start}.touchpad{grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px 58px;gap:4px;padding:7px}.touchpad button{font-size:23px}.touch-actions{bottom:235px}.prompt{bottom:245px}.status{font-size:8px}}
+@media(orientation:landscape) and (pointer:coarse){.touchpad{grid-template-columns:58px 58px 58px;grid-template-rows:58px 58px 58px}.touch-actions{bottom:238px}.instructions{max-width:230px}}
+
+@font-face{font-family:'Alga';src:url('Alga-Medium.ttf') format('truetype');font-display:swap}
+:root{--paper:#0b1220;--ink:#e9e4d9;--soft:#aeb9c9;--line:#536174;--red:#d58a91;--blue:#9ebcdd;--yellow:#dfc18a;--shadow:rgba(0,0,0,.38)}
+html,body{background:#09111e;color:#e9e4d9;font-family:'Alga','Iowan Old Style',Georgia,serif}
+#game{background:radial-gradient(ellipse at 50% 30%,#1c2a43 0,#0b1424 60%,#080d18 100%)}
+.wordmark{color:#f1e5ce;background:#111b2be8;border-color:#d7b77f65;box-shadow:inset 3px 0 0 var(--red),inset 6px 0 0 #111b2b,inset 9px 0 0 var(--blue),0 8px 30px #0006}
+.chapter-tag,.status{color:#e1d1b5;background:#111b2be8;border-color:#d7b77f55;box-shadow:0 8px 30px #0005}
+.instructions{color:#d0d7e0;background:#101a2be8;border-color:#d7b77f55;box-shadow:0 10px 32px #0006}.instructions b{color:#f1dfbf}.hint,.touch-note{color:#aab8ca}
+.back{color:#e9dfcd;background:#101a2be8;border-color:#d7b77f66}.back:hover{border-color:var(--yellow);color:var(--yellow)}
+.prompt{color:#f2e5ce;background:#121e30f2;border-color:#dfc18a;box-shadow:0 8px 30px #0008}.prompt strong{color:#a9c7e8}
+.touchpad{background:#101a2be8;border-color:#d7b77f66;box-shadow:0 10px 35px #0008}.touchpad button{color:#e8dfd1;background:#18263a;border-color:#63758d;box-shadow:0 2px 0 #080e18}.touchpad button:active,.touchpad button.pressed{background:#293c56;border-color:#dfc18a;color:#f5dcae}.touchpad .centre{color:#a7b6ca;background:#111b2b}.touch-enter{color:#f3e7d2;background:#18263a;border-color:#dfc18a;box-shadow:0 8px 30px #0008}.touch-enter:active{background:#2a3e58}.touch-enter:disabled{opacity:.42}
+.overlay{background:#07101de8;backdrop-filter:blur(12px)}.panel{border:1px solid #d7b77f66;border-top:4px solid #d7b77f;background:linear-gradient(145deg,#1b293c,#101a2a);box-shadow:0 24px 80px #0009}.eyebrow{color:#d7b77f}.panel h1,.panel h2{color:#f2e6d4}.panel .lead{color:#b9c6d6}.rule{background:#d7b77f3b}.panel p:not(.lead){color:#c2cbd6!important}.actions .action{color:#e8dfd1;background:#142136;border-color:#75849a}.actions .action.primary{color:#0c1421;background:#dfc18a;border-color:#dfc18a}.actions .action.primary:hover{color:#0c1421;background:#f0d8a9;border-color:#f0d8a9}.mobile-note{color:#aebacc}.ending-text{color:#d4dce5}
+#starMemoryAction.show{display:flex!important}
+/* Empty temple interiors: no clues, props, offerings, or collectible objects. */
+#templeArtifact{display:none!important}#templeDescription{display:none!important}#temple .panel{max-width:620px;text-align:center}#temple .empty-room{height:190px;max-width:330px;margin:22px auto 8px;position:relative;border:1px solid #8b9bb1;background:linear-gradient(180deg,#17253a,#0d1727);overflow:hidden;display:grid;place-items:center}.empty-room:before{content:'';position:absolute;left:18%;right:18%;bottom:0;height:84%;border:1px solid #b9c5d1;border-bottom:0;border-radius:48% 48% 0 0;background:linear-gradient(180deg,#1e3047,#101a2b)}.empty-room:after{content:'';position:absolute;left:50%;bottom:0;width:1px;height:82%;background:#8495a9;opacity:.5}.empty-room span{position:relative;z-index:1;color:#b9c8d9;font:italic 13px 'Alga',Georgia,serif;letter-spacing:.08em}.panel .rule{margin:20px 0}
+@media(max-width:760px){.status{top:60px}.instructions{max-width:min(42vw,250px)}.touchpad{right:10px;bottom:10px}.touch-actions{right:15px}.prompt{max-width:75vw}.bottom-hud{padding:10px}}
+@media(max-width:520px){.wordmark{font-size:12px}.chapter-tag{font-size:7px}.status{font-size:7px}.instructions{max-width:42vw;font-size:9px}.touchpad{grid-template-columns:54px 54px 54px;grid-template-rows:54px 54px 54px}.touchpad button{font-size:21px}.touch-actions{bottom:218px}.prompt{bottom:230px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Space Latte palette: deep-space ink, milky cream, lavender, nebula rose and moonlit blue. */
+:root{--paper:#17182b;--ink:#f4efe4;--soft:#c9c3d3;--line:#aaa2c866;--red:#c58fa7;--blue:#91aec8;--yellow:#d7bd8d;--shadow:rgba(8,8,20,.48)}
+html,body,#game{background:#17182b!important;color:#f4efe4!important;font-family:'Alga',Georgia,serif!important}
+#game{background:radial-gradient(ellipse at 50% 28%,#45405f 0,#24243a 54%,#17182b 100%)!important}
+.wordmark,.chapter-tag,.status,.instructions,.back,.prompt,.touchpad,.touch-enter{background:#24243af2!important;color:#f4efe4!important;border-color:#aaa2c877!important}
+.panel{background:linear-gradient(145deg,#34324e,#22243a)!important;border-color:#d7bd8d88!important;border-top-color:#d7bd8d!important}
+.panel h1,.panel h2{color:#f4efe4!important}.panel .lead,.panel p:not(.lead){color:#d3ccda!important}
+.eyebrow{color:#d7bd8d!important}.actions .action{background:#2b2b45!important;color:#f4efe4!important;border-color:#aaa2c8!important}
+.actions .action.primary{background:#d7bd8d!important;color:#24243a!important;border-color:#d7bd8d!important}
+.empty-room{background:linear-gradient(180deg,#34324e,#24243a)!important;border-color:#aaa2c8!important}
+
+</style>
+</head>
+<body>
+<div id="game"><canvas id="world" tabindex="0" aria-label="A walkable pencil-sketched city street in Valenda"></canvas></div>
+<header class="hud"><div class="wordmark">The Library of Secrets</div><div class="chapter-tag">Chapter III · Valenda</div></header>
+<div class="status" id="status">Old Quarter · Find the temple</div>
+<div class="bottom-hud"><div class="instructions"><b>W A S D</b> or <b>↑ ↓ ← →</b> to walk · <b>E</b> to enter<br><span class="hint">Ten open doors · one winding street.</span></div><button class="back" id="returnMenu">← Library</button></div>
+<div class="prompt" id="prompt">Temple entrance nearby. Press <strong>E</strong> or tap ENTER TEMPLE.</div>
+<div class="touch-ui"><div class="touchpad" id="touchpad" aria-label="Movement controls"><button class="up" data-hold="w" aria-label="Walk forward">↑</button><button class="left" data-hold="a" aria-label="Walk left">←</button><button class="centre" tabindex="-1" aria-hidden="true">•</button><button class="right" data-hold="d" aria-label="Walk right">→</button><button class="down" data-hold="s" aria-label="Walk backward">↓</button></div><div class="touch-actions"><button class="touch-enter" id="touchEnter">Enter Temple</button><div class="touch-note">Move close to a temple entrance first</div></div></div>
+<div class="overlay show" id="intro"><div class="panel"><div class="eyebrow">Chapter III · the old quarter</div><h1>Valenda</h1><p class="lead">A midnight walk through a city of hand-drawn rooftops, lanterns and ten open temple doors.</p><div class="rule"></div><p style="font-size:13px;line-height:1.8;color:#666">Ten temples stand along the old quarter, one after another, alternating from side to side as the road winds onward. Walk up to each entrance and step inside. The rooms are quiet and empty; the city itself is the experience.</p><div class="actions"><button class="action primary" id="begin">Enter the city</button></div><div class="mobile-note">On a tablet, use the large directional pad and the separate Enter Temple button.</div></div></div>
+<div class="overlay" id="temple"><div class="panel"><div class="eyebrow" id="templeEyebrow">Inside a temple · Valenda</div><h2 id="templeTitle">A quiet place</h2><p class="lead" id="templeLead">Every place keeps something.</p><div class="rule"></div><div class="empty-room"><span id="emptyRoomLabel">quiet · still · empty</span></div><div class="actions" id="starMemoryAction" style="display:none;justify-content:center;margin:18px 0"><button class="action primary" id="replayMemory">Replay a Memory</button></div><div id="templeArtifact"></div><p id="templeDescription"></p><div class="actions" style="justify-content:center"><button class="action primary" id="leaveTemple">Leave temple</button></div></div></div>
+<div class="overlay" id="ending"><div class="panel"><div class="eyebrow">Valenda · A city of little discoveries</div><h2>The city remembers your footsteps.</h2><p class="lead">All ten doors have opened. Valenda has nothing more to hide tonight.</p><div class="actions"><button class="action primary" id="finish">Return to the Library</button></div></div></div>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);const WHITE='#f4efe4',INK='#39364c',MID='#8d879d',LIGHT='#c9c3d3',FAINT='#e7e1d7',RED='#c58fa7',BLUE='#91aec8',YELLOW='#d7bd8d';
+let W=0,H=0,DPR=1,started=false,selected='',last=0,walkTime=0;const keys=Object.create(null);
+const player={x:0,z:0,moveX:0,moveZ:0,face:1};const routeEnd=610;
+let activeTemple=null;let visitedTemples=new Set();try{visitedTemples=new Set(JSON.parse(localStorage.getItem('los.valenda.visited.v2')||'[]'))}catch{visitedTemples=new Set()}
+// Each façade is a flat, front-facing architectural drawing. The camera never exposes a building's side wall.
+const specs=[
+ {type:'gable',w:7.1,h:10.5,orn:0,accent:RED},{type:'tower',w:5.5,h:17,orn:1,accent:BLUE},{type:'shrine',w:7.5,h:8.2,orn:2,accent:YELLOW},
+ {type:'dome',w:8.5,h:12,orn:3,accent:BLUE},{type:'town',w:6.8,h:9.2,orn:4,accent:RED},{type:'pavilion',w:9.2,h:13.2,orn:5,accent:YELLOW},
+ {type:'pavilion',w:9.5,h:8.7,orn:6,accent:BLUE},{type:'stepped',w:7.2,h:14,orn:7,accent:RED},{type:'arch',w:8.1,h:10.8,orn:8,accent:YELLOW}
+];
+const buildings=[];let n=0;
+for(let z=25;z<routeEnd-20;z+=17){const a=specs[(n*3+1)%specs.length],b=specs[(n*5+4)%specs.length];buildings.push({id:n++,side:-1,z,x:-8.8-(n%2)*.7,...a});if(z+8<routeEnd-12)buildings.push({id:n++,side:1,z:z+7,x:8.8+(n%3)*.35,...b});}
+const templeSpecs=[
+ {id:201,z:55,side:-1,w:10.4,h:14.5,orn:10,accent:RED},
+ {id:202,z:110,side:1,w:11.2,h:17,orn:9,accent:BLUE},
+ {id:203,z:165,side:-1,w:9.8,h:12.8,orn:11,accent:YELLOW},
+ {id:204,z:220,side:1,w:10.6,h:15.5,orn:12,accent:BLUE},
+ {id:205,z:275,side:-1,w:10.8,h:16,orn:4,accent:RED},
+ {id:206,z:330,side:1,w:9.9,h:13.8,orn:1,accent:YELLOW},
+ {id:207,z:385,side:-1,w:11.1,h:15.2,orn:6,accent:BLUE},
+ {id:208,z:440,side:1,w:10.2,h:14.2,orn:8,accent:RED},
+ {id:209,z:495,side:-1,w:10.7,h:16.4,orn:3,accent:YELLOW},
+ {id:210,z:550,side:1,w:11.4,h:17.2,orn:7,accent:BLUE}
+];
+const temples=templeSpecs.map((t,i)=>({...t,x:t.side*(9.1+(i%3)*.22),type:'temple',temple:true,name:`Temple ${i+1}`,special:false}));
+buildings.push(...temples);
+function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}window.addEventListener('resize',resize);resize();
+function wobblePath(points,amp=1.1){ctx.beginPath();points.forEach((p,i)=>{const jx=Math.sin(i*12.73+points.length)*amp,jy=Math.cos(i*8.31+points.length)*amp;if(i===0)ctx.moveTo(p[0]+jx,p[1]+jy);else ctx.lineTo(p[0]+jx,p[1]+jy)});}
+function strokeSketch(points,color=INK,width=1.2,amp=1){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=color;ctx.lineWidth=width;wobblePath(points,amp);ctx.stroke();ctx.restore();}
+function sketchLine(x1,y1,x2,y2,color=LIGHT,width=1,amp=.7){const mx=(x1+x2)/2,my=(y1+y2)/2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(mx+Math.sin(x1+y2)*amp,my+Math.cos(x2+y1)*amp,x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+function sketchPoly(points,fill=WHITE,stroke=INK,width=1.2){ctx.beginPath();points.forEach((p,i)=>{if(i===0)ctx.moveTo(...p);else ctx.lineTo(...p)});ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke)strokeSketch(points,stroke,width,1.05);}
+function drawStar(x,y,r){ctx.save();ctx.translate(x,y);ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.43:r;ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();ctx.fillStyle=YELLOW;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.stroke();sketchLine(-r*.4,r*.9,r*.4,r*.9,RED,1);ctx.restore();}
+function drawSky(){
+ const g=ctx.createLinearGradient(0,0,0,H*.72);g.addColorStop(0,'#07101f');g.addColorStop(.55,'#14233a');g.addColorStop(1,'#26354a');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // soft moon glow and a fine crescent
+ const mx=W*.82,my=H*.17,mr=Math.min(W,H)*.055;const halo=ctx.createRadialGradient(mx,my,mr*.15,mx,my,mr*3.2);halo.addColorStop(0,'#d8e2ed35');halo.addColorStop(1,'#d8e2ed00');ctx.fillStyle=halo;ctx.fillRect(mx-mr*3.2,my-mr*3.2,mr*6.4,mr*6.4);
+ ctx.beginPath();ctx.arc(mx,my,mr,0,Math.PI*2);ctx.fillStyle='#e8e4d6';ctx.fill();ctx.beginPath();ctx.arc(mx+mr*.34,my-mr*.18,mr*.9,0,Math.PI*2);ctx.fillStyle='#15243a';ctx.fill();
+ for(let i=0;i<115;i++){const x=(i*7919%10007)/10007*W,y=(i*3571%10009)/10009*H*.48,r=.45+(i%4)*.32;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=i%7===0?'#f0d9a8':'#d7e3f0';ctx.globalAlpha=.34+(i%5)*.12;ctx.fill();ctx.globalAlpha=1;if(i%17===0){sketchLine(x-r*3,y,x+r*3,y,'#d7e3f0',.55,.15);sketchLine(x,y-r*3,x,y+r*3,'#d7e3f0',.55,.15)}}
+ const hy=H*.27;const haze=ctx.createLinearGradient(0,hy-20,0,H*.6);haze.addColorStop(0,'#9ab0c01a');haze.addColorStop(1,'#9ab0c000');ctx.fillStyle=haze;ctx.fillRect(0,hy-30,W,H*.4);return hy;
+}
+function project(b,hy){const depth=b.z-player.z;if(depth< -32||depth>250)return null;const focal=H*.82,scale=focal/Math.max(12,depth+4);const px=W/2+(b.x-player.x*1.4)*scale;const py=hy+focal*4.15/Math.max(12,depth+4);return{x:px,y:py,s:scale,depth};}
+function drawRoad(hy){const top=hy+8,bot=H*1.08,topHalf=W*.035,botHalf=W*.49;sketchPoly([[W/2-topHalf,top],[W/2+topHalf,top],[W/2+botHalf,bot],[W/2-botHalf,bot]],'#fff',MID,1.35);sketchLine(W/2-topHalf-8,top,W/2-botHalf-20,bot,LIGHT,1.1);sketchLine(W/2+topHalf+8,top,W/2+botHalf+20,bot,LIGHT,1.1);
+ for(let i=0;i<13;i++){const z=player.z+9+i*7,d=z-player.z,s=H*.82/(d+4),y=hy+H*.82*4.15/(d+4),x=W/2;sketchLine(x,y,x,y+s*1.7,FAINT,Math.max(.7,s*.045),.4)}
+ for(let side of [-1,1])for(let i=0;i<9;i++){const z=player.z+12+i*12,d=z-player.z,s=H*.82/(d+4),y=hy+H*.82*4.15/(d+4),x=W/2+side*6.5*s;sketchLine(x,y,x+side*s*1.2,y+1,LIGHT,.65,.5)}
+}
+function roofAndFacade(b,x,y,w,h,s){const left=x-w/2,right=x+w/2,top=y-h;const lw=Math.max(.75,s*.05);const windowW=w*.16,windowH=h*.18;
+ // Silhouette is deliberately drawn as a single plane facing the player.
+ if(b.type==='gable'){sketchPoly([[left,y],[left,top+h*.19],[x,top],[right,top+h*.19],[right,y]],WHITE,INK,lw);sketchLine(left+4*s,top+h*.2,x,top+h*.04,LIGHT,lw*.7);sketchLine(x,top+h*.04,right-4*s,top+h*.2,LIGHT,lw*.7)}
+ else if(b.type==='tower'){sketchPoly([[left,y],[left,top+h*.14],[x-w*.29,top+h*.14],[x-w*.29,top+h*.05],[x-w*.18,top],[x+w*.18,top],[x+w*.29,top+h*.05],[x+w*.29,top+h*.14],[right,top+h*.14],[right,y]],WHITE,INK,lw)}
+ else if(b.type==='shrine'){sketchPoly([[left,y],[left,top+h*.32],[x-w*.38,top+h*.32],[x,top],[x+w*.38,top+h*.32],[right,top+h*.32],[right,y]],WHITE,INK,lw);sketchLine(left,top+h*.34,right,top+h*.34,MID,lw)}
+ else if(b.type==='dome'){sketchPoly([[left,y],[left,top+h*.48],[x-w*.42,top+h*.4],[x-w*.34,top+h*.2],[x,top],[x+w*.34,top+h*.2],[x+w*.42,top+h*.4],[right,top+h*.48],[right,y]],WHITE,INK,lw);sketchLine(x,top+2*s,x,top-h*.12,INK,lw)}
+ else if(b.type==='town'){sketchPoly([[left,y],[left,top+h*.16],[x-w*.28,top+h*.16],[x-w*.28,top],[x+w*.28,top],[x+w*.28,top+h*.16],[right,top+h*.16],[right,y]],WHITE,INK,lw)}
+ else if(b.type==='temple'||b.type==='starTemple'){sketchPoly([[left,y],[left,top+h*.28],[x-w*.59,top+h*.28],[x,top-h*.03],[x+w*.59,top+h*.28],[right,top+h*.28],[right,y]],WHITE,INK,lw);sketchLine(left+2*s,top+h*.31,right-2*s,top+h*.31,MID,lw);for(let i=0;i<5;i++){const xx=x-w*.39+i*w*.195;sketchLine(xx,top+h*.34,xx,y,INK,Math.max(1,s*.065));sketchLine(xx+2*s,top+h*.35,xx+2*s,y,LIGHT,Math.max(.6,s*.025))}}
+ else if(b.type==='pavilion'){sketchPoly([[left,y],[left,top+h*.25],[x-w*.58,top+h*.25],[x-w*.48,top+h*.08],[x+w*.48,top+h*.08],[x+w*.58,top+h*.25],[right,top+h*.25],[right,y]],WHITE,INK,lw);sketchLine(left,top+h*.27,right,top+h*.27,MID,lw)}
+ else if(b.type==='stepped'){sketchPoly([[left,y],[left,top+h*.3],[x-w*.38,top+h*.3],[x-w*.38,top+h*.18],[x-w*.24,top+h*.18],[x-w*.24,top+h*.06],[x+w*.24,top+h*.06],[x+w*.24,top+h*.18],[x+w*.38,top+h*.18],[x+w*.38,top+h*.3],[right,top+h*.3],[right,y]],WHITE,INK,lw)}
+ else {sketchPoly([[left,y],[left,top+h*.15],[x-w*.32,top+h*.15],[x-w*.32,top+h*.42],[x+w*.32,top+h*.42],[x+w*.32,top+h*.15],[right,top+h*.15],[right,y]],WHITE,INK,lw)}
+ // façade ornament bands and hand-sketched window reflections
+ const rows=b.type==='tower'||b.type==='stepped'?3:2,cols=b.type==='temple'||b.type==='starTemple'?5:2;
+ for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){const wx=x-w*.34+col*(w*.68/Math.max(1,cols-1)),wy=top+h*(.39+row*.19);if(wy+windowH*.4>y-h*.05)continue;const ww=windowW*(cols>3?.68:1),hh=windowH*.62;sketchPoly([[wx-ww/2,wy],[wx+ww/2,wy],[wx+ww/2,wy+hh],[wx-ww/2,wy+hh]],WHITE,INK,Math.max(.7,lw*.75));sketchLine(wx-ww*.3,wy+hh*.18,wx+ww*.08,wy+hh*.18,b.accent,Math.max(.9,s*.05));sketchLine(wx-ww*.22,wy+hh*.34,wx+ww*.2,wy+hh*.34,(row+col)%2?RED:BLUE,Math.max(.65,s*.028));sketchLine(wx+ww*.16,wy+hh*.08,wx+ww*.16,wy+hh*.42,YELLOW,Math.max(.55,s*.025));}
+ // A unique doorway and a small colour cue on every façade.
+ const dw=w*.2,dh=h*.31;sketchPoly([[x-dw/2,y],[x-dw/2,y-dh],[x+dw/2,y-dh],[x+dw/2,y]],WHITE,INK,lw);sketchLine(x-dw*.28,y-dh*.78,x+dw*.28,y-dh*.78,b.accent,Math.max(1,s*.075));sketchLine(x,y-dh*.62,x,y-dh*.18,(b.id%2)?RED:YELLOW,Math.max(1,s*.065));
+ sketchLine(left+w*.12,top+h*.34,right-w*.12,top+h*.34,b.accent,Math.max(.9,s*.05));sketchLine(left+w*.18,top+h*.36,left+w*.34,top+h*.36,RED,Math.max(.8,s*.04));sketchLine(right-w*.34,top+h*.36,right-w*.18,top+h*.36,YELLOW,Math.max(.8,s*.04));
+ // Fine pencil hatching, deliberately irregular rather than ruler-straight.
+ for(let i=0;i<4;i++){const hx=left+w*(.12+i*.075),hy=top+h*.12;sketchLine(hx,hy,hx+s*.22,hy-s*.05,LIGHT,Math.max(.5,s*.022),.8)}
+}
+function drawOrnament(b,x,top,w,s){const y=top-s*1.2,r=Math.max(3.5,Math.min(11,s*1.05));ctx.save();ctx.strokeStyle=INK;ctx.lineWidth=Math.max(.8,s*.05);ctx.fillStyle=WHITE;
+ switch(b.orn%13){case 0:sketchLine(x,y+r,x,y-r,INK,Math.max(1,s*.06));sketchLine(x-r*.7,y,x+r*.7,y,RED,Math.max(1,s*.06));ctx.beginPath();ctx.arc(x,y,r*.45,0,Math.PI*2);ctx.stroke();break;case 1:sketchPoly([[x,y-r],[x+r*.7,y],[x,y+r],[x-r*.7,y]],WHITE,BLUE,Math.max(1,s*.06));break;case 2:sketchPoly([[x,y-r],[x+r*.62,y],[x,y+r],[x-r*.62,y]],WHITE,YELLOW,Math.max(1,s*.06));sketchLine(x-r*.32,y,x+r*.32,y,BLUE,Math.max(1,s*.05));break;case 3:ctx.beginPath();ctx.arc(x,y,r*.65,Math.PI,0);ctx.stroke();sketchLine(x-r*.65,y,x+r*.65,y,YELLOW,Math.max(1,s*.06));break;case 4:sketchPoly([[x-r*.65,y+r*.45],[x-r*.65,y-r*.35],[x,y-r],[x+r*.65,y-r*.35],[x+r*.65,y+r*.45]],WHITE,INK,Math.max(1,s*.06));sketchLine(x,y-r*.55,x,y+r*.35,RED,Math.max(1,s*.07));break;case 5:for(let k=-1;k<=1;k++)sketchLine(x+k*r*.45,y+r*.5,x+k*r*.45,y-r*.55,BLUE,Math.max(1,s*.06));sketchLine(x-r,y+r*.5,x+r,y+r*.5,YELLOW,Math.max(1,s*.06));break;case 6:ctx.beginPath();ctx.arc(x,y,r*.7,0,Math.PI*2);ctx.stroke();sketchLine(x-r*.45,y,x+r*.45,y,RED,Math.max(1,s*.05));sketchLine(x,y-r*.45,x,y+r*.45,BLUE,Math.max(1,s*.05));break;case 7:sketchPoly([[x,y-r],[x+r*.8,y+r*.55],[x-r*.8,y+r*.55]],WHITE,RED,Math.max(1,s*.06));break;
+ case 8:ctx.beginPath();ctx.arc(x,y,r*.65,Math.PI*.15,Math.PI*.85);ctx.stroke();sketchLine(x-r*.7,y+r*.35,x+r*.7,y+r*.35,YELLOW,Math.max(1,s*.06));break;
+ case 9:drawStar(x,y,r*1.15);break;
+ case 10:ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x-r*1.7,y-r*1.4,x-r*1.8,y+r*.7,x,y);ctx.bezierCurveTo(x+r*1.8,y-r*1.4,x+r*1.7,y+r*.7,x,y);ctx.strokeStyle=RED;ctx.lineWidth=Math.max(1.2,s*.09);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.18,0,Math.PI*2);ctx.fillStyle=YELLOW;ctx.fill();break;
+ case 11:ctx.beginPath();ctx.arc(x,y,r*.48,0,Math.PI*2);ctx.strokeStyle=YELLOW;ctx.lineWidth=Math.max(1.2,s*.09);ctx.stroke();for(let a=0;a<Math.PI*2;a+=Math.PI/4)sketchLine(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72,x+Math.cos(a)*r*1.08,y+Math.sin(a)*r*1.08,RED,Math.max(1,s*.06));break;
+ case 12:ctx.beginPath();ctx.moveTo(x,y+r*.8);ctx.bezierCurveTo(x-r*1.5,y-r*.05,x-r*.95,y-r*1.25,x,y-r*.45);ctx.bezierCurveTo(x+r*.95,y-r*1.25,x+r*1.5,y-r*.05,x,y+r*.8);ctx.strokeStyle=BLUE;ctx.lineWidth=Math.max(1.2,s*.09);ctx.stroke();sketchLine(x-r*.2,y+r*.18,x+r*.2,y+r*.18,YELLOW,Math.max(1,s*.05));break;
+ default:sketchLine(x,y-r,x,y+r,INK,Math.max(1,s*.06));sketchLine(x-r,y,x+r,y,BLUE,Math.max(1,s*.06));sketchLine(x-r*.65,y-r*.65,x+r*.65,y+r*.65,YELLOW,Math.max(1,s*.06));}
+ ctx.restore();}
+function drawBuilding(b,hy){const p=project(b,hy);if(!p)return;const s=p.s,w=b.w*s,h=b.h*s;if(w<2.2||h<4)return;const x=p.x,y=p.y,top=y-h;ctx.save();ctx.globalAlpha=p.depth<0?Math.max(.2,1+ p.depth/40):1;roofAndFacade(b,x,y,w,h,s);drawOrnament(b,x,top,w,s);ctx.restore();}
+function drawStreetProps(hy){for(let side of [-1,1])for(let i=0;i<6;i++){const z=player.z+20+i*27,d=z-player.z,s=H*.82/(d+4),x=W/2+side*6.7*s,y=hy+H*.82*4.15/(d+4);sketchLine(x,y,x,y-s*2.2,INK,Math.max(.6,s*.045));sketchLine(x,y-s*2.2,x+side*s*.42,y-s*2.5,BLUE,Math.max(.6,s*.035));sketchLine(x+side*s*.42,y-s*2.5,x+side*s*.9,y-s*2.48,YELLOW,Math.max(.6,s*.035));}}
+function drawPlayer(){const x=W*.5+player.x*W*.055,y=H*.82,scale=Math.min(1.25,Math.max(.8,H/680));ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);const step=Math.sin(walkTime*10),swing=started?step*4:0;ctx.beginPath();ctx.ellipse(0,4,20,6,0,0,Math.PI*2);ctx.strokeStyle=LIGHT;ctx.lineWidth=1;ctx.stroke();
+ // feet and legs animate separately; character remains anchored while the street moves around them.
+ sketchLine(-5,-12,-7-swing*.45,3,INK,2);sketchLine(5,-12,7+swing*.45,3,INK,2);sketchLine(-7-swing*.45,3,-12-swing*.45,4,BLUE,2);sketchLine(7+swing*.45,3,12+swing*.45,4,RED,2);
+ sketchPoly([[-12,-43],[-14,-15],[-9,-9],[0,-6],[9,-9],[14,-15],[12,-43],[6,-47],[-6,-47]],WHITE,INK,1.5);sketchLine(-9,-35,9,-35,BLUE,2);sketchLine(0,-32,0,-10,LIGHT,1);sketchLine(-12,-39,-17,-23+swing,INK,1.7);sketchLine(12,-39,17,-23-swing,INK,1.7);
+ ctx.beginPath();ctx.ellipse(0,-54,9,10,0,0,Math.PI*2);ctx.fillStyle=WHITE;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.4;ctx.stroke();sketchLine(-7,-60,7,-60,INK,1.3);sketchLine(-5,-63,4,-63,RED,1.5);ctx.restore();}
+function findNearbyTemple(){
+ // The old check required the player to stand on the matching side of the road
+ // and inside a tiny one-way distance window. That made entrances easy to miss.
+ // Each temple is now enterable from either side while the player is close to it.
+ let found=null,best=Infinity;
+ for(const t of temples){const distance=Math.abs(t.z-player.z);if(distance<=27&&distance<best){found=t;best=distance}}
+ return found;
+}
+function render(){const hy=drawSky();drawRoad(hy);const visible=buildings.filter(b=>b.z>player.z+3&&b.z<player.z+340).sort((a,b)=>b.z-a.z);for(const b of visible)drawBuilding(b,hy);drawStreetProps(hy);drawPlayer();activeTemple=findNearbyTemple();const near=!!activeTemple;$('prompt').classList.toggle('show',near&&started);$('touchEnter').disabled=!(near&&started);$('touchEnter').style.opacity=near&&started?'1':'.55';$('status').textContent=near?`${visitedTemples.size} / 10 temples explored · Entrance nearby`:`${visitedTemples.size} / 10 temples explored · ${player.z<45?'Old Quarter':'Valenda'} · Follow the street`;}
+function enterTemple(){
+ if(!activeTemple)return;
+ const t=activeTemple,index=temples.findIndex(x=>x.id===t.id)+1,isStar=index===10;
+ visitedTemples.add(t.id);localStorage.setItem('los.valenda.visited.v2',JSON.stringify([...visitedTemples]));
+ $('templeEyebrow').textContent=`Temple ${index} of 10 · Valenda`;
+ $('templeTitle').textContent=isStar?'The Star Temple':'A quiet interior';
+ $('templeLead').textContent=isStar?'At the end of the old quarter, one room feels different. A memory is waiting here.':'The room is empty, from wall to wall.';
+ $('starMemoryAction').classList.toggle('show',isStar);
+ $('emptyRoomLabel').textContent=isStar?'a quiet light · a remembered place':'quiet · still · empty';
+ $('prompt').classList.remove('show');$('temple').classList.add('show');clearKeys();
+ $('status').textContent=`${visitedTemples.size} / 10 temples explored`;
+}
+function completeCity(){if(visitedTemples.size<10)return;try{const k='libraryOfSecrets.complete.v2',s={completed:{},unlocked:{},journal:[]};const old=JSON.parse(localStorage.getItem(k)||'{}');Object.assign(s,old);s.completed={...(old.completed||{}),valenda:true};s.unlocked={...(old.unlocked||{}),inheritance:true,detective:true,valenda:true};s.journal=Array.isArray(old.journal)?old.journal:[];if(!s.journal.some(x=>x.id==='valenda-city'))s.journal.push({id:'valenda-city',title:'The ten temples of Valenda',body:'Walked the old quarter and entered all ten temples, one after another along the winding street.'});localStorage.setItem(k,JSON.stringify(s));}catch(e){}$('ending').classList.add('show');clearKeys();}
+
+function clearKeys(){Object.keys(keys).forEach(k=>keys[k]=false);document.querySelectorAll('[data-hold]').forEach(b=>b.classList.remove('pressed'));}
+function update(dt){if(!started||$('temple').classList.contains('show')||$('ending').classList.contains('show'))return;const f=(keys.w||keys.ArrowUp?1:0)-(keys.s||keys.ArrowDown?1:0),side=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0);const mag=Math.hypot(f,side)||1;const targetZ=f?f*12/mag:0,targetX=side?side*8/mag:0;const smoothing=1-Math.exp(-dt*11);player.moveZ+=(targetZ-player.moveZ)*smoothing;player.moveX+=(targetX-player.moveX)*smoothing;if(!f)player.moveZ*=Math.exp(-dt*7);if(!side)player.moveX*=Math.exp(-dt*8);player.z=Math.max(0,Math.min(routeEnd+12,player.z+player.moveZ*dt));player.x=Math.max(-7.2,Math.min(7.2,player.x+player.moveX*dt));if(Math.abs(player.moveX)>.2)player.face=Math.sign(player.moveX);if(Math.abs(player.moveZ)>.2||Math.abs(player.moveX)>.2)walkTime+=dt;}
+function loop(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);render();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+function start(){started=true;$('intro').classList.remove('show');canvas.focus();last=performance.now();$('status').textContent=`${visitedTemples.size} / 10 temples explored · Old Quarter`;if(visitedTemples.size===10)completeCity();}
+$('begin').onclick=start;$('touchEnter').onclick=enterTemple;$('returnMenu').onclick=()=>location.href='library-of-secrets.html';
+window.addEventListener('keydown',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))e.preventDefault();if(k==='e'||k==='E'){enterTemple();return}if(k==='Escape'&&$('temple').classList.contains('show')){$('leaveTemple').click();return}keys[k]=true;});window.addEventListener('keyup',e=>{let k=e.key.length===1?e.key.toLowerCase():e.key;keys[k]=false;});window.addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys()});
+// Pointer capture prevents a held direction from getting stuck if a thumb slides off a button.
+document.querySelectorAll('[data-hold]').forEach(b=>{const k=b.dataset.hold;const down=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);keys[k]=true;b.classList.add('pressed')};const up=e=>{e.preventDefault();keys[k]=false;b.classList.remove('pressed')};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);});
+$('leaveTemple').onclick=()=>{$('temple').classList.remove('show');activeTemple=null;last=performance.now();if(visitedTemples.size===10)completeCity();};
+$('finish').onclick=()=>location.href='library-of-secrets.html';$('replayMemory').onclick=()=>location.href='memories.html';
+})();
+</script>
+</body>
+</html>
